@@ -85,6 +85,18 @@ relative to that folder.
 The notebook is stored without outputs; the figures are tracked as PDF in `figures/` (PNG copies are generated locally
 but ignored by git).
 
+## Revision computations
+
+```bash
+python scripts/run_all.py   # tables and numbers in results/revision/, figures in figures/revision/
+python -m pytest            # E2 reproduced, 0 <= lambda <= 1, entropy generation >= 0, N2 = 0
+```
+
+`rouge/` holds the selected model, the data readers, the fitting routine and the oscillatory predictions.
+The CSV files added for the revision (`data/experimental/`) were derived from the original spreadsheets
+with `rouge.data.extract_all`; the spreadsheets themselves are not part of the repository.
+The LAOS, UDLAOS and steady-shear results are predictions with the parameters of the step fit.
+
 ## Data
 
 The experimental data are those of donor 3 of Armstrong *et al.*, published in the Mendeley dataset
