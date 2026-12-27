@@ -36,11 +36,13 @@ plt.rcParams.update({
 NUMBERS = {}
 
 
-def figure(name, xlabel, ylabel, draw, xscale='linear', yscale='linear'):
+def figure(name, xlabel, ylabel, draw, xscale='linear', yscale='linear', xmax=None):
     fig, ax = plt.subplots(figsize=(6.4, 4.8))
     draw(ax)
     ax.set_xscale(xscale)
     ax.set_yscale(yscale)
+    if xmax is not None:
+        ax.set_xlim(right=xmax)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.grid(True, alpha=0.3, ls=':')
@@ -147,8 +149,7 @@ def step_normal_stress(p):
             t, n1 = curves[g]
             ax.plot(t[1:], n1[1:], color=COLORS[k], ls=LS[k], marker=MARKERS[k], markevery=0.08,
                     label=fr'$\dot\gamma_0={g}$ s$^{{-1}}$')
-        ax.set_xlim(right=10)
-    figure('startup_N1', r'$t$ [s]', r'$N_1$ [Pa]', draw, 'log')
+    figure('startup_N1', r'$t$ [s]', r'$N_1$ [Pa]', draw, 'log', xmax=10)
 
 
 LAOS_SHOWN = {('laos', 1.0, 50.0), ('laos', 1.0, 1.0), ('laos', 5.0, 50.0),
