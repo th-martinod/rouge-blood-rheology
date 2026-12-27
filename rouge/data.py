@@ -14,7 +14,8 @@ EXP_DIR = os.path.join(ROOT, 'data', 'experimental')
 RATES = (5, 10, 20)
 
 # folder name -> (subfolder of data/experimental, step sheet)
-DATASETS = {'FEB20': '', 'FEB19': 'FEB19', '14DEC': '14DEC'}
+# 14DEC is left out: in its spreadsheet the step-ups to 10 and 20 1/s repeat the record to 5 1/s.
+DATASETS = {'FEB20': '', 'FEB19': 'FEB19'}
 
 _STEP_LABELS = {
     'start': {g: ('.1-->%d' % g, '0.1-->%d' % g) for g in RATES},
@@ -118,7 +119,7 @@ def extract(spreadsheet, dataset):
 
 
 def extract_all(folder):
-    """`folder` holds one subfolder per unzipped dataset (FEB20, FEB19, DEC14)."""
-    for dataset, sub in (('FEB20', 'FEB20'), ('FEB19', 'FEB19'), ('14DEC', 'DEC14')):
-        path = glob.glob(os.path.join(folder, sub, '**', '*.xlsx'), recursive=True)[0]
+    """`folder` holds one subfolder per unzipped dataset (FEB20, FEB19)."""
+    for dataset in DATASETS:
+        path = glob.glob(os.path.join(folder, dataset, '**', '*.xlsx'), recursive=True)[0]
         extract(path, dataset)

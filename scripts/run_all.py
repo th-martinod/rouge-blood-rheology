@@ -53,23 +53,20 @@ def figure(name, xlabel, ylabel, draw, xscale='linear', yscale='linear', xmax=No
 
 
 def best_fit(d, **kw):
-    """Best of two starting points (14DEC has a second, worse, local minimum)."""
+    """Best of two starting points."""
     fits = [fit.fit(d, **kw), fit.fit(d, start=SECOND_START, **kw)]
     return min(fits, key=lambda r: r['cost'])
 
 
 def donors():
     rows = {}
-    for name in ('FEB20', 'FEB19', '14DEC'):
+    for name in data.DATASETS:
         r = best_fit(data.load_steps(name))
         p = r['params']
         rows[name] = dict(cost=r['cost'], etapC=p['etapC'], tau_C=p['tau_C'], etaR=p['etaR'],
                           tau_R=p['tau_R'], tau_lam=p['tau_lam'],
                           **{'relerr_' + k: v for k, v in r['rel_err'].items()})
     t = pd.DataFrame(rows).T
-    stats = t[['etapC', 'tau_C', 'etaR', 'tau_R', 'tau_lam']]
-    t.loc['mean'] = stats.mean()
-    t.loc['std'] = stats.std(ddof=1)
     t.to_csv(os.path.join(RES, 'donors.csv'), index_label='dataset', float_format='%.6g')
     print(t[['cost', 'etapC', 'tau_C', 'etaR', 'tau_R', 'tau_lam']])
 
@@ -100,6 +97,17 @@ def tau_r_profile():
     figure('tau_R_profile', r'$\tau_R$ [s]', r'$10^2\,\Phi$',
            lambda ax: ax.plot(t['tau_R'], 100 * t['cost'], 'o-', color=COLORS[0],
                               label=r'other four variables refitted'), xscale='log')
+
+
+def late_spikes():
+    """E2 refitted without the irregular part (t > 8 s) of the step-up to 10 1/s."""
+    d = data.load_steps('FEB20')
+    e = d[('start', 10)]
+    d[('start', 10)] = {k: v[e['t'] <= 8] for k, v in e.items()}
+    r = best_fit(d)
+    NUMBERS['no_spikes_cost'] = r['cost']
+    for k in fit.FREE:
+        NUMBERS['no_spikes_' + k] = r['params'][k]
 
 
 def selected():
@@ -200,6 +208,7 @@ def main():
     p = selected()
     NUMBERS['E2_cost'] = float(fit.cost(p, data.load_steps('FEB20')))
     donors()
+    late_spikes()
     steady(p)
     step_normal_stress(p)
     oscillatory_predictions(p)
