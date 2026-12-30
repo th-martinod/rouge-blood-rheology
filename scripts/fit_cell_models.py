@@ -3,8 +3,9 @@
 
     python scripts/fit_cell_models.py
 
-The cellular stress of the selected model (fit E2, Oldroyd-B) is replaced by the White-Metzner-Cross
-form of the t-ETV, or completed with a Cross viscosity. Each model is fitted from three starting points.
+The cellular stress of the selected model (fit E2, Oldroyd-B) is replaced by the White-Metzner-Cross form
+of the t-ETV, whose viscosity is a function of the cellular stress [Eqs. (5)-(9) of J. Rheol. 66, 327 (2022)],
+or completed with a Cross viscosity that depends on the shear rate. Each model is fitted from three starting points.
 Writes results/tables/cell_models.csv. Takes about two minutes.
 """
 import os
@@ -35,10 +36,20 @@ def cross(g, p):
     return p['mu_inf'] + p['dmu'] / (1 + p['tau_Cr'] * np.abs(g))
 
 
+def cross_from_stress(s_xx, p):
+    """Cross viscosity as a function of the normal stress sigma_C,xx, as in the t-ETV.
+
+    In steady shear sigma_xx = 2 (mu gdot)^2 / G_C, and the result equals cross(gdot, p).
+    """
+    q = p['tau_Cr'] * np.sqrt(np.maximum(p['G_C'] * s_xx, 0.0) / 2)
+    b = q - p['mu_inf'] - p['dmu']
+    return (-b + np.sqrt(b * b + 4 * p['mu_inf'] * q)) / 2
+
+
 def rhs(t, y, rate, p):
     g = rate(t)
     xC, sC, xR, sR, lam = y
-    k = p['G_C'] / cross(g, p) if p['wmc'] else 1 / p['tau_C']
+    k = p['G_C'] / cross_from_stress(p['G_C'] * (xC - 1), p) if p['wmc'] else 1 / p['tau_C']
     e = np.exp(2 * (xR - np.log(xR - sR * sR) - 1))
     return [2 * g * sC - (xC - 1) * k, g - sC * k,
             2 * g * sR - (xR - 1) / p['tau_R'], g - sR / p['tau_R'],

@@ -89,6 +89,7 @@ structure = y[4]                                           # λ
 | `cd notebooks && jupyter nbconvert --to notebook --execute --inplace ROUGE_model_fits_figures.ipynb` | `results/fits.json`, `results/tables/`, `figures/article/`, most of `figures/supplementary/` | 5 min |
 | `python scripts/run_predictions.py` | `results/predictions/` and the other supplementary figures | 10 min |
 | `python scripts/fit_cell_models.py` | `results/tables/cell_models.csv` | 2 min |
+| `python scripts/reversal_comparison.py` | `results/predictions/reversal_comparison.csv` | a few seconds |
 
 Set `RUN_FITS = False` in the notebook to read the fits from `results/fits.json` instead of repeating them. The figure
 labels are typeset with LaTeX and need the `lmodern`, `amsmath`, and `cm-super` packages and `dvipng`, which are part of a
@@ -104,6 +105,7 @@ full TeX Live or MiKTeX installation.
 | Fig. 4, structure parameter | `figures/article/*_exp_lambda.pdf` |
 | Fig. 5, entropy generation | `figures/article/*_exp_entropy.pdf` |
 | Fig. 6, flow reversal | `figures/article/reversal_*.pdf` |
+| Sec. VII D, reversal compared with the t-ETV | `results/predictions/reversal_comparison.csv` |
 
 | Supplementary material | File |
 |---|---|
