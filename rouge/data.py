@@ -1,7 +1,7 @@
 """Experimental records.
 
-The step records of donor 3 are the CSV files in data/experimental/. The other records are
-derived from the original spreadsheets (not distributed here) with `extract`, and stored as CSV.
+One folder per dataset in data/experimental/: FEB20 (donor 3 of the article) and FEB19 (second dataset).
+All files are CSV, derived from the original spreadsheets (not distributed here) with `extract`.
 """
 import glob
 import os
@@ -13,9 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXP_DIR = os.path.join(ROOT, 'data', 'experimental')
 RATES = (5, 10, 20)
 
-# folder name -> (subfolder of data/experimental, step sheet)
-# 14DEC is left out: in its spreadsheet the step-ups to 10 and 20 1/s repeat the record to 5 1/s.
-DATASETS = {'FEB20': '', 'FEB19': 'FEB19'}
+DATASETS = {'FEB20': 'FEB20', 'FEB19': 'FEB19'}     # name -> subfolder of data/experimental
 
 _STEP_LABELS = {
     'start': {g: ('.1-->%d' % g, '0.1-->%d' % g) for g in RATES},

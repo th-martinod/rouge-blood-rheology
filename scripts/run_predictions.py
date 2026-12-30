@@ -1,9 +1,10 @@
 #!/usr/bin/env python
-"""Regenerates every table, figure and number of the revision.
+"""Predictions and checks with the selected model: second dataset, steady shear, LAOS and UDLAOS,
+normal stress differences, sensitivity to m and identifiability of tau_R.
 
-    python scripts/run_all.py
+    python scripts/run_predictions.py
 
-Writes results/revision/ and figures/revision/. Takes a few minutes.
+Writes results/predictions/ and figures/supplementary/. Takes a few minutes.
 """
 import json
 import os
@@ -18,8 +19,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from rouge import data, fit, model, oscillatory   # noqa: E402
 
-RES = os.path.join(data.ROOT, 'results', 'revision')
-FIG = os.path.join(data.ROOT, 'figures', 'revision')
+RES = os.path.join(data.ROOT, 'results', 'predictions')
+FIG = os.path.join(data.ROOT, 'figures', 'supplementary')
 RATES = data.RATES
 COLORS = ['#000000', '#0000FF', '#FF0000']
 LS = ['-', '--', '-.']

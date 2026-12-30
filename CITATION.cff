@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the article.
+title: "ROUGE: a thermodynamically consistent rheological model of human blood"
+type: software
+license: MIT
+repository-code: https://github.com/th-martinod/rouge-blood-rheology
+keywords: [article, blood rheology, nonequilibrium thermodynamics, thixotropy, viscoelasticity]
+authors:
+  - {family-names: Martinod, given-names: Thomas}
+  - {family-names: Córdoba, given-names: Andrés}
+  - {family-names: Schieber, given-names: Jay D.}
+preferred-citation:
+  type: article
+  title: "Thermodynamically consistent thixotropic viscoelastic modeling of human blood from a conformational free energy"
+  journal: Journal of Rheology
+  status: submitted
+  year: 2026
+  authors:
+    - {family-names: Martinod, given-names: Thomas}
+    - {family-names: Córdoba, given-names: Andrés}
+    - {family-names: Schieber, given-names: Jay D.}
