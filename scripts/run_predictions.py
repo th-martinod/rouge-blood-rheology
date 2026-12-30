@@ -82,7 +82,7 @@ def m_sensitivity():
     t.to_csv(os.path.join(RES, 'm_sensitivity.csv'), index=False, float_format='%.6g')
     print(t)
     figure('m_cost', r'$m$', r'$10^2\,\Phi$',
-           lambda ax: ax.plot(t['m'], 100 * t['cost'], 'o-', color=COLORS[0], label='refitted model'))
+           lambda ax: ax.plot(t['m'], 100 * t['cost'], 'o-', color=COLORS[0], label='Refitted model'))
 
 
 def tau_r_profile():
@@ -97,7 +97,7 @@ def tau_r_profile():
     print(t)
     figure('tau_R_profile', r'$\tau_R$ [s]', r'$10^2\,\Phi$',
            lambda ax: ax.plot(t['tau_R'], 100 * t['cost'], 'o-', color=COLORS[0],
-                              label=r'other four variables refitted'), xscale='log')
+                              label=r'Other four variables refitted'), xscale='log')
 
 
 def late_spikes():
@@ -126,7 +126,7 @@ def steady(p):
     sg = [model.steady_state(p, g) for g in grid]
 
     def draw(ax):
-        ax.plot(rate, stress, 'o', mfc='none', mec=COLORS[0], ms=8, label='data')
+        ax.plot(rate, stress, 'o', mfc='none', mec=COLORS[0], ms=8, label='Data')
         ax.plot(grid, [model.shear_stress(p, y, g) for y, g in zip(sg, grid)], color=COLORS[2],
                 label='ROUGE, prediction')
     figure('steady_stress', r'$\dot\gamma$ [s$^{-1}$]', r'$-\tau_{xy}$ [Pa]', draw, 'log', 'log')
@@ -185,7 +185,7 @@ def oscillatory_predictions(p):
 
                     def draw(ax, r=r, sel=sel):
                         ax.plot(r['t'][sel], r['stress'][sel], ls='none', marker='o', ms=4, mfc='none',
-                                mec=COLORS[0], label='data')
+                                mec=COLORS[0], label='Data')
                         ax.plot(r['t'][sel], r['model'][sel], color=COLORS[2], label='ROUGE, prediction')
                     figure(name, r'$t$ [s]', r'$-\tau_{xy}$ [Pa]', draw)
     t = pd.DataFrame(rows)
@@ -200,7 +200,7 @@ def oscillatory_predictions(p):
         s = t[t.kind == 'udlaos']
         ax.plot(s.gamma0, s.error, color=COLORS[1], ls=':', marker='D', mfc='none',
                 label=r'UDLAOS, $\omega=1$ rad/s')
-    figure('oscillatory_errors', r'$\gamma_0$', 'relative RMS error', draw, 'log')
+    figure('oscillatory_errors', r'$\gamma_0$', 'Relative RMS error', draw, 'log')
 
 
 def main():
