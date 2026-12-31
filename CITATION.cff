@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: If you use this code, please cite the article.
 title: "ROUGE: a thermodynamically consistent rheological model of human blood"
 type: software
+version: "1.0"
 license: MIT
 repository-code: https://github.com/th-martinod/rouge-blood-rheology
 keywords: [article, blood rheology, nonequilibrium thermodynamics, thixotropy, viscoelasticity]

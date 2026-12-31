@@ -46,7 +46,6 @@ def figure(name, xlabel, ylabel, draw, xscale='linear', yscale='linear', xmax=No
         ax.set_xlim(right=xmax)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
-    ax.grid(True, alpha=0.3, ls=':')
     ax.legend(loc='best', framealpha=0.95)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, name + '.pdf'), bbox_inches='tight', metadata={'CreationDate': None})
